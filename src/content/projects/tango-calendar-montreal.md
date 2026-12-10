@@ -4,6 +4,7 @@ description: "A simple website that lists weekly tango events, milongas, and pra
 tags:
   - "Web"
   - "Montreal"
+date: "2016-03-05"
 external_url: "http://tangocalmontreal.ca"
 ---
 

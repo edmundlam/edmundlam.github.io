@@ -5,6 +5,7 @@ tags:
   - "Web"
   - "Typing"
   - "French"
+date: "2023-04-28"
 external_url: "https://edmundlam.github.io/ngram-type-fr/"
 ---
 
