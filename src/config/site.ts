@@ -19,7 +19,7 @@ export const THEME_CONFIG: ThemeConfig = {
 
 export const SETTINGS: SettingsConfig = {
     showTagsInNavbar: true,
-    showRSSInFooter: false,
+    showRSSInFooter: true,
     addDevToolsInProduction: false,
 };
 
