@@ -69,7 +69,7 @@ def poem_html(lines, words):
             f'<div class="line"><span class="n">{n}</span><div class="text">{line_html(lines[n - 1], words)}</div></div>'
             for n in range(first, last + 1)
         )
-        stanzas.append(f'<section class="stanza"><h2>Lines {first}–{last}</h2>{rows}</section>')
+        stanzas.append(f'<section class="stanza">{rows}</section>')
     return "\n".join(stanzas)
 
 
