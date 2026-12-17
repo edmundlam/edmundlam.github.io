@@ -19,5 +19,5 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   site: 'https://edmundlam.github.io',
-  integrations: [sitemap()],
+  integrations: [sitemap({ customPages: ['https://edmundlam.github.io/the-chaos-english-pronunciation/'] })],
 });
