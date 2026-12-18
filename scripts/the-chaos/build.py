@@ -2,9 +2,9 @@
 
 Run from anywhere: python3 scripts/the-chaos/build.py
 
-words.json holds the 770 italic words (from the handoff). lines.json holds the
-274 poem lines, each a list of plain-text strings and [word index, text as
-printed] pairs. The poem is written out as static HTML so crawlers and
+words.json holds the 772 italic words (from the handoff). lines.json holds the
+274 poem lines, each a list of plain-text strings, [word index, text as
+printed] pairs, and {"b": letters} for the letters the poem sets in bold. The poem is written out as static HTML so crawlers and
 link previews see it without running JavaScript.
 """
 import json
@@ -31,7 +31,8 @@ def era(since):
     m = re.search(r"\d{3,4}", since)
     if not m:
         return "var(--name)"
-    return "var(--me)" if int(m.group()) < 1500 else "var(--modern)"
+    year = int(m.group())
+    return "var(--oe)" if year < 1100 else "var(--me)" if year < 1500 else "var(--modern)"
 
 
 def short_date(since):
@@ -62,6 +63,12 @@ def line_html(tokens, words):
             if prev is not None:
                 out.append(prev)
             prev = word_button(tok[0], tok[1], words[tok[0]])
+            continue
+        if isinstance(tok, dict):
+            if prev is not None:
+                out.append(prev)
+                prev = None
+            out.append(f"<b>{escape(tok['b'])}</b>")
             continue
         # Punctuation straight after a word must not wrap onto the next line alone.
         glued = re.match(r"[^\s\w]+", tok)

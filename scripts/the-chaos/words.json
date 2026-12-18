@@ -5278,6 +5278,32 @@
   "url": "https://www.merriam-webster.com/dictionary/boon"
  },
  {
+  "word": "Worcester",
+  "line": 140,
+  "ipa": "ˈwʊstə · ˈwʊstər",
+  "say": "WUUS-tuh",
+  "origin": "Old English *Wigranceastre*, from *Weogora*, a tribal name",
+  "since": "717",
+  "meaning": "a cathedral city in western England",
+  "stanza": 35,
+  "proper_noun": true,
+  "source": "etymonline",
+  "url": "https://www.etymonline.com/word/Worcester"
+ },
+ {
+  "word": "Boleyn",
+  "line": 140,
+  "ipa": "ˈbʊlɪn, bəˈlɪn",
+  "say": "BUUL-in or buh-LIN",
+  "origin": "English surname, also spelled *Bullen*",
+  "since": "name",
+  "meaning": "the family name of Anne Boleyn (c. 1501–1536), Henry VIII’s second wife",
+  "stanza": 35,
+  "proper_noun": true,
+  "source": null,
+  "url": null
+ },
+ {
   "word": "impugn",
   "line": 140,
   "ipa": "ɪmˈpjuːn",
