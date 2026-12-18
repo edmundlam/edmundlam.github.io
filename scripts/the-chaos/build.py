@@ -14,16 +14,31 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 OUT = HERE.parents[1] / "public" / "the-chaos-english-pronunciation" / "index.html"
-PANEL_FIELDS = ("word", "line", "ipa", "say", "origin", "since", "meaning")
+PANEL_FIELDS = ("word", "line", "ipa", "say", "origin", "since", "meaning", "source", "url")
+
+
+CENTURY = re.compile(r"\b(\d{1,2})(?:(?:st|nd|rd|th) century|c\.)")
 
 
 def era(since):
-    if since == "Old English":
+    if since == "Old English" or since.startswith("before the "):
         return "var(--oe)"
+    if since == "Middle English":
+        return "var(--me)"
+    century = CENTURY.search(since)
+    if century:
+        return "var(--me)" if int(century.group(1)) <= 15 else "var(--modern)"
     m = re.search(r"\d{3,4}", since)
     if not m:
         return "var(--name)"
     return "var(--me)" if int(m.group()) < 1500 else "var(--modern)"
+
+
+def short_date(since):
+    """Shortens Merriam-Webster's wording for the label under each word; the panel keeps it in full."""
+    since = re.sub(r"^before the (\d+\w\w) century$", r"pre-\1 c.", since)
+    since = re.sub(r"^(\d+\w\w) century$", r"\1 c.", since)
+    return since.replace("circa ", "c. ")
 
 
 def rich(text):
@@ -36,7 +51,7 @@ def word_button(i, shown, w):
     return (
         f'<button type="button" class="w" data-i="{i}" aria-pressed="false" style="--era:{era(w["since"])}">'
         f'<b>{escape(shown)}</b><small class="say">{rich(w["say"])}</small>'
-        f'<small class="date">{rich(w["since"])}</small></button>'
+        f'<small class="date">{rich(short_date(w["since"]))}</small></button>'
     )
 
 

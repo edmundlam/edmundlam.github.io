@@ -149,6 +149,9 @@ footer{margin:20px 0 0 30px;font-size:12px;line-height:1.5;color:var(--faint)}
     Text as given on <a href="https://people.cs.georgetown.edu/nschneid/cosc272/f17/a1/chaos.html">Georgetown COSC-272</a>
     and <a href="https://ncf.idallen.com/english.html">idallen.com</a>.
     Pronunciations are British first, with US forms after “·” where they differ.
+    Dates are first known use, mostly from <a href="https://www.merriam-webster.com/">Merriam-Webster</a>,
+    with a few from <a href="https://www.etymonline.com/">Etymonline</a>, <a href="https://www.dictionary.com/">Dictionary.com</a>
+    and the <a href="https://dsl.ac.uk/">Dictionaries of the Scots Language</a>; each word's panel links to its source.
   </footer>
 </div></main>
 <div id="panel" hidden>
@@ -166,6 +169,7 @@ footer{margin:20px 0 0 30px;font-size:12px;line-height:1.5;color:var(--faint)}
 <script>
 // The poem is pre-rendered by scripts/the-chaos/build.py; this script only adds the interaction.
 const WORDS = /*WORDS*/[];
+const SOURCES = {mw: 'Merriam-Webster', etymonline: 'Etymonline', 'dictionary.com': 'Dictionary.com', dsl: 'Dictionaries of the Scots Language'};
 
 // Renders the data's *markdown italics* as <em>, without ever parsing it as HTML.
 function rich(el, text) {
@@ -194,8 +198,17 @@ function select(i) {
   rich(document.getElementById('p-say'), w.say);
   document.getElementById('p-ipa').textContent = `/${w.ipa}/`;
   rich(document.getElementById('p-meaning'), w.meaning);
-  const since = /\d/.test(w.since) || w.since === 'Old English' ? `since ${w.since}` : w.since;
-  rich(document.getElementById('p-meta'), `${w.origin} · ${since} · line ${w.line}`);
+  const since = /^before /.test(w.since) ? w.since
+    : /^\d+\w\w century$|^\d{4}s$/.test(w.since) ? `since the ${w.since}`
+    : /\d/.test(w.since) || / English$/.test(w.since) ? `since ${w.since}` : w.since;
+  const meta = document.getElementById('p-meta');
+  rich(meta, `${w.origin} · ${since}`);
+  if (w.url) {
+    const a = document.createElement('a');
+    a.href = w.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = SOURCES[w.source];
+    meta.append(' (', a, ')');
+  }
+  meta.append(` · line ${w.line}`);
 }
 
 poem.addEventListener('click', (e) => {
